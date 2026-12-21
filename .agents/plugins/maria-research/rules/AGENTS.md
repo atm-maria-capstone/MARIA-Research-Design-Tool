@@ -7,8 +7,8 @@
   - `research.config.default.json` (shared team defaults) & `research.config.local.json` (gitignored personal overrides for local report path, `.bib` path, and Zotero default collection).
   - `Research/`: Persistent R/W shared knowledge base (`_index.md`, `Findings/`, `Concepts/`, `References/`, `Lessons/`, `Views/`, `templates/`; `Personal/` is gitignored).
   - `Architecture/`: System, workflow, and enterprise architecture diagrams (`Research_workflow.drawio`).
-  - `tools/zotero_bridge/`: Python Zotero 7 Local API + Better BibTeX JSON-RPC bridge (MCP server, CLI, layered config, and `setup_local.py`).
-  - Local Report directory (default `Report/`, gitignored and configurable via `research.config.local.json`): LaTeX manuscripts and `Bibliography.bib`.
+  - `Reports/`: Tracked directory containing `Reports/README.md` (`README.pt.md`), where each team member clones Overleaf LaTeX projects as independent nested Git repositories (`Reports/<report-name>/`, ignored by `.gitignore` via `Reports/*`). Managed via `tools/overleaf_sync.py` and selected via `research.config.local.json` (`paths.report_dir`, `paths.bib_path`).
+  - `tools/zotero_bridge/`, `tools/research_skills/`, and `tools/overleaf_sync.py`: Pure-Python Zotero 7 + Better BibTeX MCP/CLI bridge, `skills.sh` curator, and Overleaf nested-repo sync helper.
 
 ## 2. Zotero & Citation Integrity Rules
 1. **Never fabricate bibliographic metadata.** Never invent citation keys, authors, years, DOIs, quotes, or page numbers.
@@ -25,6 +25,6 @@
 - Before starting a new research or teaching task, check `Research/_index.md` to avoid duplicating existing findings, concept notes, or reference summaries.
 - Use the templates in `Research/templates/` with valid YAML frontmatter and Obsidian/Git-friendly Markdown links (`[[...]]` or relative links) plus Mermaid diagrams for concept and reference relationships.
 - Whenever you create or substantially update a shared file in `Research/Findings/`, `Research/Concepts/`, `Research/References/`, `Research/Lessons/`, or `Research/Views/`, update `Research/_index.md` in the same turn.
-- Respect privacy boundaries: never commit personal configs (`research.config.local.json`, `.agents/plugins/*/mcp_config.json`), personal reports (`Report/`), or private scratch notes (`Research/Personal/`).
+- Respect privacy and nested-repo boundaries: never commit personal configs (`research.config.local.json`, `.agents/plugins/*/mcp_config.json`), Overleaf tokens, nested report repos (`Reports/*` except `Reports/README*.md`), or private scratch notes (`Research/Personal/`). Never run outer-repository Git operations expecting `Reports/<report-name>/` to be tracked; Overleaf Git operations run inside each nested report folder via `tools/overleaf_sync.py`.
 - Respect the user's language: respond in the language the user writes in (Portuguese or English), keep shared default docs in English with optional `.pt.md` translations, and match the target language of any LaTeX report (`\selectlanguage{...}`). 
 - Respect the the aricles/refs language: Write the Findings, Concepts and References documents with the language relative to the article reference that is being researched.

@@ -1,0 +1,125 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="dk4Tq8adBR3zJk5N5IZk">
+    <mxGraphModel dx="658" dy="530" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="izSwbOnAkXmHJzxbLurV-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=none;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;strokeColor=#036897;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="400" width="630" x="100" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=none;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;strokeColor=#036897;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="292" width="610" x="10" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="xRD1mY8-Yzg7umA2MIP--2" edge="1" parent="1" source="xRD1mY8-Yzg7umA2MIP--1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=classic;startFill=1;endArrow=none;endFill=0;" target="xRD1mY8-Yzg7umA2MIP--3">
+          <mxGeometry relative="1" x="-0.2" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="284" />
+              <mxPoint x="510" y="284" />
+            </Array>
+            <mxPoint x="520" y="268.0000000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-31" connectable="0" parent="xRD1mY8-Yzg7umA2MIP--2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Meteorological&amp;nbsp;&lt;div&gt;Services&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0532" y="1" as="geometry">
+            <mxPoint x="13" y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-4" edge="1" parent="1" source="xRD1mY8-Yzg7umA2MIP--1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=classic;startFill=1;" target="xRD1mY8-Yzg7umA2MIP--4">
+          <mxGeometry relative="1" x="0.5" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="310" />
+            </Array>
+            <mxPoint x="510" y="370" as="sourcePoint" />
+            <mxPoint x="585" y="576" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-28" connectable="0" parent="izSwbOnAkXmHJzxbLurV-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;Global Safety&lt;/div&gt;Regulations" vertex="1">
+          <mxGeometry relative="1" x="0.5428" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-12" edge="1" parent="1" source="xRD1mY8-Yzg7umA2MIP--1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=classic;startFill=1;endArrow=none;endFill=0;" target="izSwbOnAkXmHJzxbLurV-11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-30" connectable="0" parent="izSwbOnAkXmHJzxbLurV-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Survaillance Services" vertex="1">
+          <mxGeometry relative="1" x="-0.0333" as="geometry">
+            <mxPoint x="-27" y="30" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xRD1mY8-Yzg7umA2MIP--1" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#007FFF;strokeColor=#001DBC;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.buildings.generic_building;labelPerimeter=1;strokeColor2=#FFFFFF;fontColor=default;" value="NAV&lt;div&gt;(ACS &amp;amp; ATM)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="136" width="90" x="390" y="200.0000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="xRD1mY8-Yzg7umA2MIP--3" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.buildings.generic_building;labelPerimeter=1;fillColor=#008a00;fontColor=default;strokeColor=#005700;strokeColor2=#ffffff;fontSize=13;" value="MET&lt;div&gt;(Metorological Services)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="136" width="90" x="590" y="216.0000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="xRD1mY8-Yzg7umA2MIP--4" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.buildings.generic_building;labelPerimeter=1;" value="ICAO&lt;div&gt;(Global)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="136" width="90" x="460" y="520.0000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-7" edge="1" parent="1" source="izSwbOnAkXmHJzxbLurV-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=classic;startFill=1;" target="xRD1mY8-Yzg7umA2MIP--1">
+          <mxGeometry relative="1" x="-0.725" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="268" />
+              <mxPoint x="280" y="268" />
+            </Array>
+            <mxPoint x="200" y="230" as="sourcePoint" />
+            <mxPoint x="390" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-23" edge="1" parent="1" source="izSwbOnAkXmHJzxbLurV-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=classic;startFill=1;" target="xRD1mY8-Yzg7umA2MIP--1">
+          <mxGeometry relative="1" x="0.0514" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="578" />
+              <mxPoint x="300" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-26" connectable="0" parent="izSwbOnAkXmHJzxbLurV-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="European Safety&lt;div&gt;Regulations&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1916" y="-2" as="geometry">
+            <mxPoint x="-12" y="55" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-29" connectable="0" parent="izSwbOnAkXmHJzxbLurV-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Regulations" vertex="1">
+          <mxGeometry relative="1" x="0.7072" y="-2" as="geometry">
+            <mxPoint x="-7" y="-32" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-3" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.buildings.generic_building;labelPerimeter=1;" value="EASA&lt;div&gt;(European, Aviation Security)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="136" width="90" x="160" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-9" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="xRD1mY8-Yzg7umA2MIP--1">
+          <mxGeometry relative="1" x="0.1093" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="313" />
+            </Array>
+            <mxPoint x="350" y="520" as="sourcePoint" />
+            <mxPoint x="371" y="313" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-27" connectable="0" parent="izSwbOnAkXmHJzxbLurV-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;ATM&lt;/div&gt;Frameworks" vertex="1">
+          <mxGeometry relative="1" x="-0.343" y="1" as="geometry">
+            <mxPoint x="11" y="11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-8" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.buildings.generic_building;labelPerimeter=1;" value="EUROCONTROL&lt;div&gt;(European)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="136" width="90" x="310" y="517" as="geometry" />
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-11" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.buildings.generic_building;labelPerimeter=1;fillColor=#a20025;fontColor=default;strokeColor=#6F0000;strokeColor2=#ffffff;fontSize=13;" value="SUR" vertex="1">
+          <mxGeometry height="136" width="90" x="580" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-1" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#0066CC;strokeColor=#3700CC;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.buildings.generic_building;labelPerimeter=1;fontColor=default;fontSize=13;" value="ANAC" vertex="1">
+          <mxGeometry height="136" width="90" x="160" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-24" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;International Entities&lt;/h1&gt;" vertex="1">
+          <mxGeometry height="120" width="180" x="30" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="izSwbOnAkXmHJzxbLurV-25" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;National Entities &amp;amp; Services&lt;/h1&gt;" vertex="1">
+          <mxGeometry height="120" width="200" x="130" y="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

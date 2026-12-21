@@ -1,0 +1,103 @@
+<mxfile host="Electron" agent="MARIA-Architect">
+  <diagram id="maria-generic-metamodel" name="MARIA Generic Data Model">
+    <mxGraphModel dx="1134" dy="1774" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="el_base" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;ModelElement&lt;/b&gt;&lt;hr&gt;+ id: String (F-*, E-*, P-*)&lt;br&gt;+ name: String&lt;br&gt;+ definition: Text&lt;br&gt;+ elementType: Enum&lt;br&gt;+ parentId: FK (nullable)&lt;br&gt;+ path: String (ltree)&lt;br&gt;+ isLeaf: Boolean&lt;br&gt;+ operationalStatus: Enum" vertex="1">
+          <mxGeometry height="200" width="270" x="410" y="-70" as="geometry" />
+        </mxCell>
+        <mxCell id="el_func" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;FunctionNode&lt;/b&gt; (F-0 .. F-10)&lt;hr&gt;+ domainCode: String&lt;br&gt;+ level: Integer&lt;br&gt;+ isExternal: Boolean (F-0.*)&lt;br&gt;+ degradationPolicy: AND | OR | WEIGHTED&lt;br&gt;+ operationalPhase: Enum" vertex="1">
+          <mxGeometry height="125" width="260" x="50" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="el_enabler" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="&lt;b&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;Enabler&lt;/b&gt;&lt;hr&gt;+ availabilityFactor: Double&lt;br&gt;+ redundancyGroup: String&lt;br&gt;+ inMaintenance: Boolean" vertex="1">
+          <mxGeometry height="125" width="220" x="435" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="el_equip" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="&lt;b&gt;Equipment&lt;/b&gt; (E-1.*)&lt;hr&gt;+ assetTag: String&lt;br&gt;+ category: CNS | ATM | METEO&lt;br&gt;+ lastHeartbeatUtc: DateTime" vertex="1">
+          <mxGeometry height="95" width="210" x="300" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="el_people" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="&lt;b&gt;PeopleRole&lt;/b&gt;&amp;nbsp;(P-1.*)&lt;hr&gt;+ roleCode: String&lt;br&gt;+ minRequiredStaff: Integer&lt;br&gt;+ activeStaffCount: Integer" vertex="1">
+          <mxGeometry height="95" width="210" x="545" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="el_flow" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="&lt;b&gt;DataFlow&lt;/b&gt; (698 Flows)&lt;hr&gt;+ flowId: String (e.g. &quot;0.005&quot;)&lt;br&gt;+ name: String&lt;br&gt;+ definition: Text&lt;br&gt;+ aliases: String[]&lt;br&gt;+ isAggregated: Boolean&lt;br&gt;+ payloadSchema: JSON" vertex="1">
+          <mxGeometry height="145" width="250" x="805" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="el_link" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="&lt;b&gt;FlowLink&lt;/b&gt; (ICOM Directed Edge)&lt;hr&gt;+ linkId: UUID&lt;br&gt;+ flowId: FK -&amp;gt; DataFlow&lt;br&gt;+ sourceElementId: FK -&amp;gt; ModelElement&lt;br&gt;+ targetElementId: FK -&amp;gt; ModelElement&lt;br&gt;+ role: INPUT | CONTROL | ENABLER&lt;br&gt;+ criticalityWeight: Double" vertex="1">
+          <mxGeometry height="140" width="260" x="800" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="el_ctx" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;OperationalContext&lt;/b&gt; (Tailored Unit)&lt;hr&gt;+ contextId: UUID&lt;br&gt;+ unitCode: String (LPPC, LPPT)&lt;br&gt;+ modelVersion: String&lt;br&gt;+ activeSectorConfig: JSONB" vertex="1">
+          <mxGeometry height="120" width="260" x="60" y="762.5" as="geometry" />
+        </mxCell>
+        <mxCell id="el_log" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;gradientDirection=north;fillColor=#a20025;strokeColor=#6F0000;fontColor=#ffffff;" value="&lt;b&gt;FunctionEventLog&lt;/b&gt; (Real-Time Audit DEPRECATED?)&lt;hr&gt;+ logId: UUID&lt;br&gt;+ contextId: FK -&amp;gt; OperationalContext&lt;br&gt;+ elementId: FK -&amp;gt; ModelElement&lt;br&gt;+ mode: LIVE | SIMULATION&lt;br&gt;+ previousStatus / newStatus: Enum&lt;br&gt;+ occurredAtUtc: DateTime&lt;br&gt;+ metadata: JSONB" vertex="1">
+          <mxGeometry height="170" width="290" x="420" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="el_sim" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" value="&lt;b&gt;SimulationRun&lt;/b&gt; (What-If Engine)&lt;hr&gt;+ simulationId: UUID&lt;br&gt;+ contextId: FK -&amp;gt; OperationalContext&lt;br&gt;+ scenarioName: String&lt;br&gt;+ injectedFaults: JSONB&lt;br&gt;+ propagationTrace: JSONB&lt;br&gt;+ createdAtUtc: DateTime" vertex="1">
+          <mxGeometry height="145" width="260" x="880" y="752.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_tree" edge="1" parent="1" source="el_base" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#6c8ebf;innerLoopWaypoints=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="el_base" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;parent / children (0..1 : *)&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.0588" y="-30" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="350" y="30" />
+              <mxPoint x="350" y="79.45" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_inh_func" edge="1" parent="1" source="el_func" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#333333;" target="el_base">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="210" />
+              <mxPoint x="545" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_inh_enab" edge="1" parent="1" source="el_enabler" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#333333;" target="el_base">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_inh_equip" edge="1" parent="1" source="el_equip" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#333333;" target="el_enabler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_inh_people" edge="1" parent="1" source="el_people" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#333333;" target="el_enabler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_impl" edge="1" parent="1" source="el_flow" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#9673a6;innerLoopWaypoints=1;" target="el_flow" value="implemented_by (* : *)">
+          <mxGeometry relative="1" x="0.0078" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1160" y="500" />
+              <mxPoint x="1160" y="637.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_link_flow" edge="1" parent="1" source="el_link" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#9673a6;" target="el_flow" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_el_link" edge="1" parent="1" source="el_base" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#9673a6;" target="el_link" value="from / to (1 : *)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_func_ctx" edge="1" parent="1" source="el_func" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#666666;" target="el_ctx" value="instantiated in (* : *)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="660" />
+              <mxPoint x="180" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_ctx_log" edge="1" parent="1" source="el_ctx" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#b85450;" target="el_log" value="1 : *">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_sim_log" edge="1" parent="1" source="el_sim" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#b85450;" target="el_log" value="produces trace (0..1 : *)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_ctx_sim" edge="1" parent="1" source="el_ctx" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#b85450;" target="el_sim" value="1 : *">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="942.5" />
+              <mxPoint x="1010" y="942.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

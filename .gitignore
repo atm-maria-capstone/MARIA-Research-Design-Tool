@@ -12,8 +12,12 @@ research.config.local.json
 # (generated per developer via: python tools/zotero_bridge/setup_local.py)
 .agents/plugins/*/mcp_config.json
 
-# Personal reports, dissertations, and manuscripts
-Report/*
+# Personal reports, dissertations, and nested Overleaf Git repositories
+# Keep Reports/ and its documentation tracked, while ignoring every report folder/file inside
+# so nested Overleaf Git repos never collide with this outer repository.
+Reports/*
+!Reports/README.md
+!Reports/README.pt.md
 
 # Private/personal research scratchpads & Obsidian local workspace state
 Research/Personal/
@@ -56,3 +60,7 @@ Thumbs.db
 .DS_Store
 *.swp
 *.swo
+
+
+# All zip files
+*.zip

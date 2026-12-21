@@ -10,13 +10,20 @@ description: >-
   figures, checking citations, or removing AI phrasing from a manuscript.
 ---
 
-# Report Writing Skill (ATM / MARIA Academic & Technical Reports)
+# Report Writing Skill / Write SKILL (ATM / MARIA Overleaf & LaTeX Reports)
 
-Drafts, restructures, and polishes LaTeX (`.tex`) and Markdown (`.md`) reports grounded in `Research/` findings and Zotero references, without fabricating citations, metrics, or unverified claims.
+Executes the **Write SKILL** defined in `Architecture/Research_workflow.drawio`: drafts, restructures, and polishes LaTeX (`.tex`) and Markdown (`.md`) reports hosted as nested Overleaf Git repositories inside `Reports/<report-name>/` (active path configured in `research.config.local.json`), grounded in `Research/` findings and Zotero references without fabricating citations, metrics, or unverified claims.
+
+## Inputs (aligned with `Research_workflow.drawio`)
+- **`Report Section`** *(required)*: Target section/file inside the active report (`Reports/<report-name>/Sections/*.tex` or `main.tex`).
+- **`Finding Ref*`** *(optional)*: Relevant notes in `Research/Findings/`.
+- **`Concept Ref*`** *(optional)*: Relevant notes in `Research/Concepts/`.
+- **`Article Ref*`** *(optional)*: Zotero item keys, citekeys, or notes in `Research/References/`.
+- **`Context Annexes*`** *(optional)*: Neighboring report sections, diagrams, or project docs.
 
 ## Distinction from Other Skills
 - Use **`research`** when you need to discover, deep-read, and synthesize Zotero papers into `Research/Findings/` first.
-- Use **`report-writing`** when turning verified `Research/` notes or Zotero evidence into report prose, outlines, Related Work syntheses, tables/captions, abstracts, or revisions in the configured report directory (default `Report/`, configurable via `research.config.local.json`).
+- Use **`report-writing`** (*Write SKILL*) when turning verified `Research/` notes or Zotero evidence into report prose, outlines, Related Work syntheses, tables/captions, abstracts, or revisions inside the active nested Overleaf report (`Reports/<report-name>/`).
 
 ## Operational Modes & Coarse-to-Fine Routing
 
@@ -34,10 +41,11 @@ Infer the smallest matching mode from the user's request. When combining checks,
 
 ## Workflow
 
-### Step 1: Load Report Context & Calibrate Voice
-1. Inspect the target section (e.g., `Report/Sections/*.tex`) and read 1–2 neighboring pages written by the author to calibrate **language** (`\selectlanguage{english}` vs. `portuguese`), sentence rhythm, register, and terminology.
-2. Check `Research/_index.md` for existing `Findings/`, `References/`, and `Concepts/` notes relevant to the target section.
-3. Run `bib_list_entries` (or `bib_audit_latex` when auditing) via the `maria-research-zotero` MCP server so every citation key used is verified.
+### Step 1: Load Active Overleaf Report Context & Calibrate Voice
+1. Resolve the active nested report directory from `research.config.local.json` (`paths.report_dir`, e.g., `Reports/<report-name>/`, and `paths.bib_path`). Remind the user (or run if asked) to sync latest Overleaf edits first via `python tools/overleaf_sync.py pull`.
+2. Inspect the target section (e.g., `Reports/<report-name>/Sections/*.tex`) and read 1–2 neighboring pages written by the author to calibrate **language** (`\selectlanguage{english}` vs. `portuguese`), sentence rhythm, register, and terminology.
+3. Check `Research/_index.md` for existing `Findings/`, `References/`, and `Concepts/` notes relevant to the target section.
+4. Run `bib_list_entries` (or `bib_audit_latex` when auditing) via the `maria-research-zotero` MCP server so every citation key used is verified.
 
 ### Step 2: Enforce the Claim-Evidence Contract
 Before drafting or revising prose, read [references/claim-evidence-contract.md](./references/claim-evidence-contract.md):
@@ -61,7 +69,7 @@ Before drafting or revising prose, read [references/claim-evidence-contract.md](
 ### Step 4: Verify Safety Boundaries & Hand Back
 1. **Protected tokens & markup**: Never silently alter or drop `\cite{}`, `\ref{}`, `\label{}`, custom macros, math environments, numeric values, units, regulation numbers (e.g., `Regulation (EU) 2024/2803`), or ATM/ICAO/SESAR acronyms unless explicitly asked.
 2. **Bibliography integrity**: If a new Zotero source is cited, preview sync with `bib_sync_from_zotero(dry_run=True)` and confirm before appending to `Bibliography.bib`.
-3. **Transparent diff summary**: Summarize key edits, any remaining missing-evidence placeholders, and post-edit `slop_check.py` / `bib_audit_latex` results.
+3. **Transparent diff summary & Overleaf handoff**: Summarize key edits, any remaining missing-evidence placeholders, and post-edit `slop_check.py` / `bib_audit_latex` results. Remind the user they can sync the nested report back to Overleaf with `python tools/overleaf_sync.py push -m "<summary>"` (never stage `Reports/*` in the outer repository).
 
 ## References & Attribution
 - [references/claim-evidence-contract.md](./references/claim-evidence-contract.md) — Claim strength ladder, over-claim/under-claim guard, and Related Work synthesis rules.

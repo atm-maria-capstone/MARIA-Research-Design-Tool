@@ -49,8 +49,9 @@ class BridgeConfig:
     project_name: str = "MARIA"
     project_domain: str = "Air Traffic Management (ATM)"
     project_organization: str = "MARIA Organization (NAV Portugal / IST)"
-    report_dir: Path = field(default_factory=lambda: Path("Report"))
-    bib_path: Path = field(default_factory=lambda: Path("Report/Bibliography.bib"))
+    reports_root: Path = field(default_factory=lambda: Path("Reports"))
+    report_dir: Path = field(default_factory=lambda: Path("Reports/my-report"))
+    bib_path: Path = field(default_factory=lambda: Path("Reports/my-report/Bibliography.bib"))
     research_dir: Path = field(default_factory=lambda: Path("Research"))
     architecture_dir: Path = field(default_factory=lambda: Path("Architecture"))
     api_base: str = "http://localhost:23119/api"
@@ -60,6 +61,9 @@ class BridgeConfig:
     default_collection: str = ""
     include_subcollections: bool = True
     timeout: float = 12.0
+    overleaf_project_url: str = ""
+    overleaf_git_token: str = ""
+    overleaf_local_folder: str = ""
     loaded_files: list[str] = field(default_factory=list)
 
 
@@ -78,8 +82,9 @@ def load_config(repo_root: Path | str | None = None) -> BridgeConfig:
             "organization": "MARIA Organization (NAV Portugal / IST)",
         },
         "paths": {
-            "report_dir": "Report",
-            "bib_path": "Report/Bibliography.bib",
+            "reports_root": "Reports",
+            "report_dir": "Reports/my-report",
+            "bib_path": "Reports/my-report/Bibliography.bib",
             "research_dir": "Research",
             "architecture_dir": "Architecture",
         },
@@ -91,6 +96,11 @@ def load_config(repo_root: Path | str | None = None) -> BridgeConfig:
             "default_collection": "",
             "include_subcollections": True,
             "timeout": 12,
+        },
+        "overleaf": {
+            "project_repo_url": "",
+            "git_auth_token": "",
+            "local_folder": "",
         },
     }
 
@@ -109,8 +119,10 @@ def load_config(repo_root: Path | str | None = None) -> BridgeConfig:
     proj = data.get("project") or {}
     paths = data.get("paths") or {}
     zot = data.get("zotero") or {}
+    ovl = data.get("overleaf") or {}
 
-    report_dir_raw = os.environ.get("MARIA_REPORT_DIR") or str(paths.get("report_dir", "Report"))
+    reports_root_raw = os.environ.get("MARIA_REPORTS_ROOT") or str(paths.get("reports_root", "Reports"))
+    report_dir_raw = os.environ.get("MARIA_REPORT_DIR") or str(paths.get("report_dir", "Reports/my-report"))
     bib_path_raw = os.environ.get("MARIA_BIB_PATH") or str(
         paths.get("bib_path", f"{report_dir_raw}/Bibliography.bib")
     )
@@ -135,11 +147,22 @@ def load_config(repo_root: Path | str | None = None) -> BridgeConfig:
     )
     timeout = float(os.environ.get("ZOTERO_TIMEOUT") or zot.get("timeout", 12))
 
+    overleaf_project_url = (
+        os.environ.get("OVERLEAF_PROJECT_URL") or str(ovl.get("project_repo_url", ""))
+    ).strip()
+    overleaf_git_token = (
+        os.environ.get("OVERLEAF_GIT_TOKEN") or str(ovl.get("git_auth_token", ""))
+    ).strip()
+    overleaf_local_folder = (
+        os.environ.get("OVERLEAF_LOCAL_FOLDER") or str(ovl.get("local_folder", ""))
+    ).strip()
+
     return BridgeConfig(
         repo_root=root,
         project_name=str(proj.get("name", "MARIA")),
         project_domain=str(proj.get("domain", "Air Traffic Management (ATM)")),
         project_organization=str(proj.get("organization", "")),
+        reports_root=_resolve_path(root, reports_root_raw),
         report_dir=_resolve_path(root, report_dir_raw),
         bib_path=_resolve_path(root, bib_path_raw),
         research_dir=_resolve_path(root, research_dir_raw),
@@ -151,5 +174,8 @@ def load_config(repo_root: Path | str | None = None) -> BridgeConfig:
         default_collection=default_collection,
         include_subcollections=include_subcollections,
         timeout=timeout,
+        overleaf_project_url=overleaf_project_url,
+        overleaf_git_token=overleaf_git_token,
+        overleaf_local_folder=overleaf_local_folder,
         loaded_files=loaded_files,
     )

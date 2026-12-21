@@ -24,8 +24,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--report-dir",
-        default="Report",
-        help="Relative or absolute path to your local LaTeX report folder (default: Report).",
+        default="Reports/my-report",
+        help="Relative or absolute path to your active nested report folder (default: Reports/my-report).",
     )
     parser.add_argument(
         "--bib",
@@ -59,12 +59,18 @@ def main(argv: list[str] | None = None) -> int:
     else:
         local_cfg = {
             "paths": {
+                "reports_root": "Reports",
                 "report_dir": args.report_dir,
                 "bib_path": bib_path,
             },
             "zotero": {
                 "default_collection": args.collection,
                 "include_subcollections": True,
+            },
+            "overleaf": {
+                "project_repo_url": "https://git.overleaf.com/YOUR_PROJECT_ID",
+                "git_auth_token": "YOUR_OVERLEAF_GIT_TOKEN",
+                "local_folder": Path(args.report_dir).name,
             },
         }
         local_cfg_path.write_text(

@@ -5,8 +5,9 @@
     "organization": "MARIA Organization (NAV Portugal / IST)"
   },
   "paths": {
-    "report_dir": "Report",
-    "bib_path": "Report/Bibliography.bib",
+    "reports_root": "Reports",
+    "report_dir": "Reports/my-report",
+    "bib_path": "Reports/my-report/Bibliography.bib",
     "research_dir": "Research",
     "architecture_dir": "Architecture"
   },
@@ -19,8 +20,9 @@
     "include_subcollections": true,
     "timeout": 12
   },
-  "overleaf":{
-    "project_repo_url": "https://git@git.overleaf.com/YOUR_PROJECT_LINK",
-    "git_auth_token": "YOUR_PROJECT_AUTHENTICATION_TOKEN"
+  "overleaf": {
+    "project_repo_url": "https://git.overleaf.com/YOUR_PROJECT_ID",
+    "git_auth_token": "YOUR_OVERLEAF_GIT_TOKEN",
+    "local_folder": "my-report"
   }
 }

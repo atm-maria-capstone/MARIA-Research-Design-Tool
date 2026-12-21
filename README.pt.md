@@ -29,24 +29,27 @@ flowchart LR
         ZAPP["Zotero App<br/>(Research Drive)"]
         BIB[("Bib Docs<br/>(SQLite + PDFs)")]
         API["Zotero Local API<br/>localhost:23119/api"]
-        DOCS["MARIA Docs & Reports<br/>(Local, gitignored)"]
+        DOCS["Reports/&lt;report&gt;/<br/>(Repo Git Overleaf Aninhado,<br/>gitignored)"]
         ZAPP --> BIB
         DOCS -->|"Upload Docs"| BIB
         ZAPP --> API
     end
 
+    OVL(("Overleaf Cloud<br/>git.overleaf.com"))
+
     subgraph AGY["3. Plugin de Workspace Antigravity (.agents/plugins/maria-research)"]
         direction TB
-        AGENT[/"Gemini Antigravity Pro<br/>+ Zotero MCP Bridge"/]
-        SKILLS["Skills:<br/>• Research SKILL<br/>• Teach SKILL<br/>• View Skills (archimate, drawio-skill)"]
+        AGENT[/"Gemini Antigravity Pro<br/>+ Zotero &amp; Skills MCP Bridges"/]
+        SKILLS["Skills:<br/>• Research SKILL (research)<br/>• Teach SKILL (teach)<br/>• Write SKILL (report-writing)<br/>• View &amp; Meta Skills (archimate, drawio-skill, research-skills)"]
         AGENT --- SKILLS
     end
 
     RF["Base de Conhecimento Research/<br/>(Findings, Concepts, References,<br/>Lessons, Views — Markdown + Mermaid)"]
 
     CONN --> ZAPP
+    OVL <-->|"git pull / push<br/>(overleaf_sync.py)"| DOCS
     API -->|"MCP (11 ferramentas)"| AGENT
-    DOCS -->|"Project Context"| AGENT
+    DOCS <-->|"Contexto do Projeto &amp;<br/>Fase de Escrita R/W"| AGENT
     AGENT <-->|"R/W"| RF
 ```
 
@@ -61,8 +64,11 @@ flowchart LR
    - Liga-se ao Zotero através de um **MCP Server** em Python sem dependências externas (`tools/zotero_bridge/mcp_server.py`), com pesquisa recursiva por coleção/sub-coleções e auditoria/sincronização segura de `Bibliography.bib`.
    - **Research SKILL** (`research`): Recebe `Goal`, `Article Ref*` e `Context Annexes*` → produz **Research findings**, **Citations references**, **Reference relations**, **Explain Concepts** e **Concepts relations**.
    - **Teach SKILL** (`teach`): Recebe `Question`, `Article Ref*` e `Context Annexes*` → produz um **Summary** executivo e uma **Lesson\*** estruturada opcional.
-   - **View Skills** (`archimate`, `drawio-skill`): Cria vistas de arquitetura ArchiMate 3.2 e diagramas `.drawio` editáveis.
-4. **Base de Conhecimento Persistente R/W (`Research/`)**:
+   - **Write SKILL** (`report-writing`): Recebe `Report Section`, `Finding Ref*`, `Concept Ref*`, `Article Ref*` e `Context Annexes*` → redige/revê prosa LaTeX (quebras semânticas, anti-slop, contrato claim-evidence) e sincroniza citações verificadas no repositório Overleaf ativo em `Reports/<report-name>/`.
+   - **View & Meta Skills** (`archimate`, `drawio-skill`, `research-skills`): Cria vistas ArchiMate 3.2, diagramas `.drawio` editáveis e skills curadas a partir do `skills.sh`.
+4. **Repositórios Overleaf Aninhados (`Reports/`)**:
+   - A pasta `Reports/` é versionada (com [`Reports/README.pt.md`](Reports/README.pt.md)), enquanto `Reports/*` está no `.gitignore` para que cada projeto Overleaf clonado em `Reports/<report-name>/` funcione como um repositório Git completamente independente sincronizado via `tools/overleaf_sync.py`.
+5. **Base de Conhecimento Persistente R/W (`Research/`)**:
    - Cada achado, nota de literatura, conceito, lição e vista é guardado em Markdown + frontmatter YAML + diagramas Mermaid e catalogado em [`Research/_index.md`](Research/_index.md), evitando trabalho duplicado entre sessões e membros da equipa.
 
 ---
@@ -93,14 +99,19 @@ flowchart LR
 
 O repositório separa **ficheiros partilhados da equipa** (versionados no Git) de **ficheiros pessoais/locais** (excluídos no [`.gitignore`](.gitignore)).
 
-### Passo 1 — Executar a configuração local num comando
+### Passo 1 — Executar a configuração local e clonar o relatório Overleaf
 A partir da raiz do repositório:
 ```powershell
-python tools/zotero_bridge/setup_local.py --collection "Nome da Tua Coleção" --report-dir Report
+python tools/zotero_bridge/setup_local.py --collection "Nome da Tua Coleção" --report-dir Reports/PIC_report
 ```
 Isto gera automaticamente dois ficheiros **ignorados pelo Git**, adaptados à tua máquina:
-- `research.config.local.json` — sobrepõe [`research.config.default.json`](research.config.default.json) com a tua coleção default do Zotero (recursiva nas sub-coleções) e caminhos do teu relatório/BibTeX.
-- `.agents/plugins/maria-research/mcp_config.json` — configura o servidor MCP do Antigravity com o caminho exato do repositório na tua máquina (modelo em [`.agents/plugins/maria-research/mcp_config.example.json`](.agents/plugins/maria-research/mcp_config.example.json)).
+- `research.config.local.json` — sobrepõe [`research.config.default.json`](research.config.default.json) com a tua coleção default do Zotero (recursiva nas sub-coleções), pasta do relatório ativo e credenciais/URL do Overleaf Git.
+- `.agents/plugins/maria-research/mcp_config.json` — configura os servidores MCP do Antigravity com o caminho exato do repositório na tua máquina (modelo em [`.agents/plugins/maria-research/mcp_config.example.json`](.agents/plugins/maria-research/mcp_config.example.json)).
+
+De seguida, clona o teu projeto Overleaf como repositório Git aninhado independente em `Reports/` (ver [`Reports/README.pt.md`](Reports/README.pt.md)):
+```powershell
+python tools/overleaf_sync.py clone --name PIC_report
+```
 
 ### Passo 2 — Verificar a ligação
 ```powershell
@@ -137,18 +148,22 @@ Abre o repositório no Antigravity (recarrega os servidores MCP se necessário a
 │   └── skills/                        # research, teach, report-writing, archimate, drawio-skill, research-skills
 ├── tools/
 │   ├── zotero_bridge/                 # MCP Server e CLI em Python puro (Zotero 7 + BBT + BibTeX)
-│   └── research_skills/               # Curador skills.sh (quarentena, auditoria, comparação, validação) MCP & CLI
+│   ├── research_skills/               # Curador skills.sh (quarentena, auditoria, comparação, validação) MCP & CLI
+│   └── overleaf_sync.py               # Gestor seguro de repos Git Overleaf aninhados em Reports/
 ├── Research/                          # Base de conhecimento partilhada R/W (Markdown + YAML + Mermaid)
 │   ├── README.md / README.pt.md       # Convenções da base de conhecimento
 │   ├── _index.md                      # Índice vivo de findings, refs, conceitos, lições e vistas
 │   ├── Findings/ Concepts/ References/ Lessons/ Views/ templates/
 │   └── Personal/                      # (gitignored) Notas pessoais privadas
-└── Report/                            # (gitignored) Relatório LaTeX pessoal e Bibliography.bib
+└── Reports/                           # Pasta versionada (apenas READMEs); repos de relatórios ignorados
+    ├── README.md / README.pt.md       # Guia de repositórios Git Overleaf aninhados
+    └── <report-name>/                 # (gitignored) Repositório Git Overleaf independente
 ```
 
 ---
 
 ## 5. Documentação Adicional
+- **Relatórios e Overleaf Git**: [`Reports/README.md`](Reports/README.md) | [`Reports/README.pt.md`](Reports/README.pt.md)
 - **Base de Conhecimento (`Research/`)**: [`Research/README.md`](Research/README.md) | [`Research/README.pt.md`](Research/README.pt.md)
 - **Zotero Bridge, MCP e CLI**: [`tools/zotero_bridge/README.md`](tools/zotero_bridge/README.md) | [`tools/zotero_bridge/README.pt.md`](tools/zotero_bridge/README.pt.md)
 - **Curador de Skills (`skills.sh`)**: [`tools/research_skills/README.md`](tools/research_skills/README.md) | [`tools/research_skills/README.pt.md`](tools/research_skills/README.pt.md)

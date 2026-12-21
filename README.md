@@ -29,24 +29,27 @@ flowchart LR
         ZAPP["Zotero App<br/>(Research Drive)"]
         BIB[("Bib Docs<br/>(SQLite + PDFs)")]
         API["Zotero Local API<br/>localhost:23119/api"]
-        DOCS["MARIA Docs & Reports<br/>(Local, gitignored)"]
+        DOCS["Reports/&lt;report&gt;/<br/>(Nested Overleaf Git Repo,<br/>gitignored)"]
         ZAPP --> BIB
         DOCS -->|"Upload Docs"| BIB
         ZAPP --> API
     end
 
+    OVL(("Overleaf Cloud<br/>git.overleaf.com"))
+
     subgraph AGY["3. Antigravity Workspace Plugin (.agents/plugins/maria-research)"]
         direction TB
-        AGENT[/"Gemini Antigravity Pro<br/>+ Zotero MCP Bridge"/]
-        SKILLS["Skills:<br/>• Research SKILL<br/>• Teach SKILL<br/>• View Skills (archimate, drawio-skill)"]
+        AGENT[/"Gemini Antigravity Pro<br/>+ Zotero &amp; Skills MCP Bridges"/]
+        SKILLS["Skills:<br/>• Research SKILL (research)<br/>• Teach SKILL (teach)<br/>• Write SKILL (report-writing)<br/>• View &amp; Meta Skills (archimate, drawio-skill, research-skills)"]
         AGENT --- SKILLS
     end
 
     RF["Research/ Knowledge Base<br/>(Findings, Concepts, References,<br/>Lessons, Views — Markdown + Mermaid)"]
 
     CONN --> ZAPP
+    OVL <-->|"git pull / push<br/>(overleaf_sync.py)"| DOCS
     API -->|"MCP (11 tools)"| AGENT
-    DOCS -->|"Project Context"| AGENT
+    DOCS <-->|"Project Context &amp;<br/>Writing Phase R/W"| AGENT
     AGENT <-->|"R/W"| RF
 ```
 
@@ -56,13 +59,16 @@ flowchart LR
 2. **Local Knowledge & API Layer (Personal Machine)**:
    - **Zotero App (Research Drive)** stores citations, notes, PDF annotations, and indexed full text (**Bib Docs**). Internal/project documents (**MARIA Docs & Reports**) can also be uploaded into Zotero or kept locally in `Report/`.
    - **Zotero References API Service (`http://localhost:23119/api`)** exposes your local library over HTTP on localhost (optionally enhanced by **Better BibTeX JSON-RPC** at `http://localhost:23119/better-bibtex/json-rpc`).
-   - **Project Context**: Local project documents (`Report/`, `Architecture/`, `Research/`) and workspace rules (`AGENTS.md`) ground the agent in ATM/MARIA domain context.
+   - **Project Context**: Local project documents (`Reports/`, `Architecture/`, `Research/`) and workspace rules (`AGENTS.md`) ground the agent in ATM/MARIA domain context.
 3. **Antigravity Agent & Skills Layer**:
    - Connects to Zotero through a zero-dependency Python **MCP Server** (`tools/zotero_bridge/mcp_server.py`) with recursive collection/subcollection search and safe LaTeX `Bibliography.bib` auditing & sync.
    - **Research SKILL** (`research`): Takes `Goal`, `Article Ref*`, and `Context Annexes*` → produces **Research findings**, **Citations references**, **Reference relations**, **Explain Concepts**, and **Concepts relations**.
    - **Teach SKILL** (`teach`): Takes `Question`, `Article Ref*`, and `Context Annexes*` → produces an executive **Summary** and an optional structured **Lesson\***.
-   - **View Skills** (`archimate`, `drawio-skill`): Generates ArchiMate 3.2 viewpoints and editable `.drawio` diagrams.
-4. **Persistent R/W Knowledge Base (`Research/`)**:
+   - **Write SKILL** (`report-writing`): Takes `Report Section`, `Finding Ref*`, `Concept Ref*`, `Article Ref*`, and `Context Annexes*` → drafts/revises LaTeX prose (semantic line breaks, anti-slop linting, claim-evidence guard) and syncs verified citations into the active nested Overleaf repository under `Reports/<report-name>/`.
+   - **View & Meta Skills** (`archimate`, `drawio-skill`, `research-skills`): Generates ArchiMate 3.2 viewpoints, editable `.drawio` diagrams, and curated skills from `skills.sh`.
+4. **Nested Overleaf Report Repositories (`Reports/`)**:
+   - The `Reports/` folder is tracked (with [`Reports/README.md`](Reports/README.md)), while `Reports/*` is gitignored so each Overleaf project cloned into `Reports/<report-name>/` behaves as a completely independent Git repository synced via `tools/overleaf_sync.py`.
+5. **Persistent R/W Knowledge Base (`Research/`)**:
    - Every finding, literature note, concept note, lesson, and view is persisted in Markdown + YAML frontmatter + Mermaid diagrams and indexed in [`Research/_index.md`](Research/_index.md), avoiding duplicated effort across sessions and team members.
 
 ---
@@ -93,14 +99,19 @@ flowchart LR
 
 This repository separates **shared team files** (committed in Git) from **personal/local files** (excluded via [`.gitignore`](.gitignore)).
 
-### Step 1 — Run the one-command local setup
+### Step 1 — Run the one-command local setup & clone your Overleaf report
 From the repository root, run:
 ```powershell
-python tools/zotero_bridge/setup_local.py --collection "Your Zotero Collection" --report-dir Report
+python tools/zotero_bridge/setup_local.py --collection "Your Zotero Collection" --report-dir Reports/PIC_report
 ```
 This automatically generates two **gitignored** files tailored to your machine:
-- `research.config.local.json` — overrides [`research.config.default.json`](research.config.default.json) with your default Zotero collection (recursive across subcollections) and local report/BibTeX paths.
-- `.agents/plugins/maria-research/mcp_config.json` — configures the Antigravity MCP server using your machine's exact repository path (template: [`.agents/plugins/maria-research/mcp_config.example.json`](.agents/plugins/maria-research/mcp_config.example.json)).
+- `research.config.local.json` — overrides [`research.config.default.json`](research.config.default.json) with your default Zotero collection (recursive across subcollections), active report path, and Overleaf Git token/URL.
+- `.agents/plugins/maria-research/mcp_config.json` — configures the Antigravity MCP servers using your machine's exact repository path (template: [`.agents/plugins/maria-research/mcp_config.example.json`](.agents/plugins/maria-research/mcp_config.example.json)).
+
+Then clone your Overleaf project as an independent nested Git repo inside `Reports/` (see [`Reports/README.md`](Reports/README.md)):
+```powershell
+python tools/overleaf_sync.py clone --name PIC_report
+```
 
 ### Step 2 — Verify connectivity
 ```powershell
@@ -137,18 +148,22 @@ Open the repository in Antigravity (reload MCP servers if needed after running `
 │   └── skills/                        # research, teach, report-writing, archimate, drawio-skill, research-skills
 ├── tools/
 │   ├── zotero_bridge/                 # Pure-Python Zotero 7 + BBT + BibTeX MCP server & CLI
-│   └── research_skills/               # skills.sh curator (quarantine, audit, compare, validate) MCP & CLI
+│   ├── research_skills/               # skills.sh curator (quarantine, audit, compare, validate) MCP & CLI
+│   └── overleaf_sync.py               # Safe nested Overleaf Git repo clone/pull/push helper
 ├── Research/                          # Shared R/W knowledge base (Markdown + YAML + Mermaid)
 │   ├── README.md / README.pt.md       # Knowledge base conventions
 │   ├── _index.md                      # Living index of findings, refs, concepts, lessons, views
 │   ├── Findings/ Concepts/ References/ Lessons/ Views/ templates/
 │   └── Personal/                      # (gitignored) Private scratchpad
-└── Report/                            # (gitignored) Personal LaTeX report & Bibliography.bib
+└── Reports/                           # Tracked folder (READMEs only); nested report repos gitignored
+    ├── README.md / README.pt.md       # Overleaf Git nested-repo guide
+    └── <report-name>/                 # (gitignored) Independent Overleaf Git repository
 ```
 
 ---
 
 ## 5. Further Documentation
+- **Reports & Overleaf Git Integration**: [`Reports/README.md`](Reports/README.md) | [`Reports/README.pt.md`](Reports/README.pt.md)
 - **Research Knowledge Base**: [`Research/README.md`](Research/README.md) | [`Research/README.pt.md`](Research/README.pt.md)
 - **Zotero Bridge, MCP & CLI**: [`tools/zotero_bridge/README.md`](tools/zotero_bridge/README.md) | [`tools/zotero_bridge/README.pt.md`](tools/zotero_bridge/README.pt.md)
 - **Research Skills Curator (`skills.sh`)**: [`tools/research_skills/README.md`](tools/research_skills/README.md) | [`tools/research_skills/README.pt.md`](tools/research_skills/README.pt.md)
