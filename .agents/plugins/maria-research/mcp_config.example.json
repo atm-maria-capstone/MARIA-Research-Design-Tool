@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "maria-research-zotero": {
+      "command": "python",
+      "args": [
+        "-u",
+        "<REPO_ROOT>/tools/zotero_bridge/mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "MARIA_REPO_ROOT": "<REPO_ROOT>"
+      }
+    },
+    "maria-research-skills": {
+      "command": "python",
+      "args": [
+        "-u",
+        "<REPO_ROOT>/tools/research_skills/mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "MARIA_REPO_ROOT": "<REPO_ROOT>"
+      }
+    }
+  }
+}

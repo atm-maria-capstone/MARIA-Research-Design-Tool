@@ -1,0 +1,26 @@
+{
+  "project": {
+    "name": "MARIA",
+    "domain": "Air Traffic Management (ATM)",
+    "organization": "MARIA Organization (NAV Portugal / IST)"
+  },
+  "paths": {
+    "report_dir": "Report",
+    "bib_path": "Report/Bibliography.bib",
+    "research_dir": "Research",
+    "architecture_dir": "Architecture"
+  },
+  "zotero": {
+    "api_base": "http://localhost:23119/api",
+    "bbt_rpc": "http://localhost:23119/better-bibtex/json-rpc",
+    "library_type": "users",
+    "library_id": "0",
+    "default_collection": "",
+    "include_subcollections": true,
+    "timeout": 12
+  },
+  "overleaf":{
+    "project_repo_url": "https://git@git.overleaf.com/YOUR_PROJECT_LINK",
+    "git_auth_token": "YOUR_PROJECT_AUTHENTICATION_TOKEN"
+  }
+}

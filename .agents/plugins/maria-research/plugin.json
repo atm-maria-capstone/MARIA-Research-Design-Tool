@@ -1,0 +1,12 @@
+{
+  "name": "maria-research",
+  "displayName": "MARIA Research & Zotero Workflow",
+  "description": "Local Zotero 7 + Better BibTeX MCP integration, BibTeX sync, ATM/MARIA rules, skills.sh curation (research-skills), and Research, Teach, Report Writing, ArchiMate, and draw.io skills.",
+  "version": "1.1.0",
+  "author": "Tiago Garcia Pereira",
+  "suggestedPrompts": [
+    "Verifica a ligação ao Zotero e faz auditoria às citações do relatório",
+    "Usa a Research skill para investigar um tópico com base nos meus artigos no Zotero",
+    "Usa a skill research-skills para procurar skills públicas no skills.sh e melhorar uma skill local"
+  ]
+}

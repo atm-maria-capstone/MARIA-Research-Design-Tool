@@ -1,0 +1,58 @@
+# ==============================================================================
+# Personal & Machine-Specific Files (NOT shared across the MARIA organization)
+# ==============================================================================
+
+# Personal local configuration overrides (use research.config.default.json as template)
+research.config.local.json
+*.local.json
+.env
+.env.local
+
+# Machine-specific Antigravity MCP config containing absolute local paths
+# (generated per developer via: python tools/zotero_bridge/setup_local.py)
+.agents/plugins/*/mcp_config.json
+
+# Personal reports, dissertations, and manuscripts
+Report/*
+
+# Private/personal research scratchpads & Obsidian local workspace state
+Research/Personal/
+*.personal.md
+.obsidian/
+
+# Quarantined external skills staged from skills.sh (tools/research_skills)
+.skills_staging/
+skills-lock.json
+
+# ==============================================================================
+# Build, Cache & OS Artifacts
+# ==============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# LaTeX build artifacts (if any .tex files are ever tracked elsewhere)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# Cloud sync & OS metadata
+.tmp.driveupload/
+desktop.ini
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
