@@ -60,7 +60,12 @@ Thumbs.db
 .DS_Store
 *.swp
 *.swo
+*.bkp
 
 
 # All zip files
 *.zip
+
+
+# RDT timeline changes and whishlist document
+GEMINI.md
